@@ -1,0 +1,81 @@
+"use client";
+
+import { TAddRouteSchema, AddRouteSchema } from "@/lib/validators";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useForm } from "react-hook-form";
+import { toast } from "react-toastify";
+import { addRouteAction } from "@/app/actions/rout";
+
+export default function AddProductForm() {
+  const {
+    register,
+    handleSubmit,
+    formState: { errors, isSubmitting },
+  } = useForm<TAddRouteSchema>({
+    resolver: zodResolver(AddRouteSchema),
+  });
+
+  const onSubmit = async (data: TAddRouteSchema) => {
+    try {
+      await addRouteAction(data);
+      toast.success("Route added successfully!");
+    } catch (err) {
+      console.log(err)
+      toast.error("Something went wrong while adding the Route");
+    }
+  };
+
+  return (
+    <form onSubmit={handleSubmit(onSubmit)} className="space-y-4 p-4 border rounded">
+      <div>
+        <label className="block text-sm">Name</label>
+        <input
+          {...register("name")}
+          placeholder="Product Name"
+          className="border p-2 w-full rounded"
+        />
+        {errors.name && <p className="text-red-500 text-sm">{errors.name.message}</p>}
+      </div>
+
+      <div>
+        <label className="block text-sm">Category</label>
+        <input
+          {...register("category")}
+          placeholder="Category"
+          className="border p-2 w-full rounded"
+        />
+        {errors.category && <p className="text-red-500 text-sm">{errors.category.message}</p>}
+      </div>
+
+      <div>
+        <label className="block text-sm">Price</label>
+        <input
+          {...register("price", { valueAsNumber: true })}
+          type="number"
+          placeholder="Price"
+          className="border p-2 w-full rounded"
+        />
+        {errors.price && <p className="text-red-500 text-sm">{errors.price.message}</p>}
+      </div>
+
+      <div>
+        <label className="block text-sm">Stock</label>
+        <input
+          {...register("stock", { valueAsNumber: true })}
+          type="number"
+          placeholder="Stock"
+          className="border p-2 w-full rounded"
+        />
+        {errors.stock && <p className="text-red-500 text-sm">{errors.stock.message}</p>}
+      </div>
+
+      <button
+        type="submit"
+        disabled={isSubmitting}
+        className="bg-green-600 text-white px-4 py-2 rounded"
+      >
+        {isSubmitting ? "Saving..." : "Add Route"}
+      </button>
+    </form>
+  );
+}
