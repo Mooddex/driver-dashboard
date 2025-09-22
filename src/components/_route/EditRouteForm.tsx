@@ -4,15 +4,15 @@ import { toast } from "react-toastify";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { AddRouteSchema, TAddRouteSchema } from "@/lib/validators";
-import { route } from "@/types/interfaces";
+import { Route } from "@/types/interfaces";
 import { updateRouteAction } from "@/app/actions/rout";
 import { useRouter } from "next/navigation";
 
 interface AddProductFormProps {
-  route: route;
+  route: Route;
 }
 
-export default function AddRouteForm({ route }: AddRouteFormProps) {
+export default function AddRouteForm({ route }: AddProductFormProps) {
   const router = useRouter();
   const {
     register,
@@ -20,7 +20,7 @@ export default function AddRouteForm({ route }: AddRouteFormProps) {
     formState: { errors, isSubmitting },
   } = useForm<TAddRouteSchema>({
     resolver: zodResolver(AddRouteSchema),
-    defaultValues: product,
+    defaultValues: route,
   });
 
   const submitHandler = async (data: TAddRouteSchema) => {
@@ -46,49 +46,27 @@ export default function AddRouteForm({ route }: AddRouteFormProps) {
       className="space-y-4 p-4 border rounded"
     >
       <div>
-        <label className="block text-sm">Name</label>
-        <input {...register("name")} className="border p-2 w-full rounded" />
-        {errors.name && (
-          <p className="text-red-500 text-sm">{errors.name.message}</p>
+        <label className="block text-sm">Adress</label>
+        <input {...register("address")} className="border p-2 w-full rounded" />
+        {errors.address && (
+          <p className="text-red-500 text-sm">{errors.address.message}</p>
         )}
       </div>
 
       <div>
         <label className="block text-sm">Category</label>
         <input
-          {...register("category")}
+          {...register("username")}
           className="border p-2 w-full rounded"
         />
-        {errors.category && (
-          <p className="text-red-500 text-sm">{errors.category.message}</p>
+        {errors.username && (
+          <p className="text-red-500 text-sm">{errors.username.message}</p>
         )}
       </div>
 
-      <div>
-        <label className="block text-sm">Price</label>
-        <input
-          {...register("price", { valueAsNumber: true })}
-          type="number"
-          step="any"
-          className="border p-2 w-full rounded"
-        />
-        {errors.price && (
-          <p className="text-red-500 text-sm">{errors.price.message}</p>
-        )}
-      </div>
+     
 
-      <div>
-        <label className="block text-sm">Stock</label>
-        <input
-          {...register("stock", { valueAsNumber: true })}
-          type="number"
-          className="border p-2 w-full rounded"
-        />
-        {errors.stock && (
-          <p className="text-red-500 text-sm">{errors.stock.message}</p>
-        )}
-      </div>
-
+      
       <button
         type="submit"
         disabled={isSubmitting}

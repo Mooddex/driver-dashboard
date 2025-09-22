@@ -11,10 +11,10 @@ import ResponsiveCard from "../_cards/ResponsiveDTCard";
 import AddRouteButton from "@/components/_buttons/AddRouteButton";
 import ViewReporetsButton from "../_buttons/ViewReportesButton";
 import PaginationSetup from "../main/PaginationSetUp";
-import { route } from "@/types/interfaces";
+import { Route } from "@/types/interfaces";
 
 export default function routesTable() {
-  const [data, setData] = useState<route[]>([]);
+  const [data, setData] = useState<Route[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -74,7 +74,12 @@ export default function routesTable() {
               {loading ? (
                 <p className="text-center text-gray-500">Loading...</p>
               ) : (
-                <DataTable columns={columns} data={data} placeHolder={"Search Your Products By Name ..."} ValueOfSelectedField={"name"} />
+                <DataTable
+                 columns={columns} data={data}
+                  placeHolder={"Search Your Products By Name ..."}
+                 ValueOfSelectedField={"address"}
+                 
+                 />
               )}
             </CardContent>
              <PaginationSetup />
@@ -86,7 +91,7 @@ export default function routesTable() {
             {loading ? (
               <p className="text-center text-gray-500">Loading...</p>
             ) : (
-              <DataTable data={data} columns={columns} placeHolder={"Search Your Routes By Name ..."} ValueOfSelectedField={"name"} />
+              <DataTable data={data} columns={columns} placeHolder={"Search Your Routes By Name ..."} ValueOfSelectedField={"address"} />
             )}
           </ResponsiveCard>
         </div>

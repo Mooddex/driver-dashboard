@@ -6,9 +6,8 @@ const DriverBaseSchema = z.object({
     .string()
     .min(2, "At least Two Characters")
     .endsWith("@", "Username Must End With (@)"),
-  email: z.string().email(),
   phone: z.string().min(4, "Must At Least Be 4 Numbers"),
-  country: z.string().max(3),
+  state: z.string().max(3).toUpperCase(),
   city: z.string(),
 });
 
@@ -21,13 +20,11 @@ export const EditDriverSchema = DriverBaseSchema.extend({
 });
 export type TEditDriverSchema = z.infer<typeof EditDriverSchema>;
 
-//product
+//route
 const RouteBaseSchema = z.object({
-  name: z.string().min(1, "Name is required"),
-  category: z.string().min(1, "Category is required"),
-  price: z.number().nonnegative("Price cannot be negative"),
-  stock: z.number().int().nonnegative("Stock cannot be negative"),
-
+  address: z.string().min(1, "Address is required"),
+  username: z.string().min(1, "username is required"),
+  
 });
 
 // Add schema (no id)

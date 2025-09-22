@@ -1,21 +1,21 @@
 "use client";
 
-import { TEditDriverSchema, EditDrverSchema } from "@/lib/validators";
+import { TEditDriverSchema, EditDriverSchema } from "@/lib/validators";
 import { toast } from "react-toastify";
 import { updateDriverAction } from "@/app/actions/driver";
-import { driver } from "@/types/interfaces";
+import { Driver } from "@/types/interfaces";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { useRouter } from "next/navigation";
 
-export default function EditDriverForm({ driver }: { driver: driver }) {
+export default function EditDriverForm({ driver }: { driver: Driver }) {
   const router = useRouter();
   const {
     register,
     handleSubmit,
     formState: { errors, isSubmitting },
   } = useForm<TEditDriverSchema>({
-    resolver: zodResolver(EditDrverSchema),
+    resolver: zodResolver(EditDriverSchema),
     defaultValues: driver,
   });
 
@@ -25,7 +25,7 @@ export default function EditDriverForm({ driver }: { driver: driver }) {
     if (res.success) {
       toast.success("driver updated successfully!",
         {
-          autoClose: 500,
+          autoClose: 1000,
           onClose: () => {
             router.push("/dashboard/driver");
           },
@@ -53,30 +53,21 @@ export default function EditDriverForm({ driver }: { driver: driver }) {
       </div>
 
       <div>
-        <label className="block text-sm">Email</label>
+        <label className="block text-sm">Phone</label>
         <input
-          {...register("email")}
-          type="email"
+          {...register("phone")}
+          type="number"
           className="border p-2 w-full rounded"
         />
-        {errors.email && (
-          <p className="text-red-500 text-sm">{errors.email.message}</p>
-        )}
-      </div>
-
-      <div>
-        <label className="block text-sm">Phone</label>
-        <input {...register("phone")} className="border p-2 w-full rounded" />
         {errors.phone && (
           <p className="text-red-500 text-sm">{errors.phone.message}</p>
         )}
       </div>
-
       <div>
-        <label className="block text-sm">Country</label>
-        <input {...register("country")} className="border p-2 w-full rounded" />
-        {errors.country && (
-          <p className="text-red-500 text-sm">{errors.country.message}</p>
+        <label className="block text-sm">State</label>
+        <input {...register("state")} className="border p-2 w-full rounded" />
+        {errors.state && (
+          <p className="text-red-500 text-sm">{errors.state.message}</p>
         )}
       </div>
 

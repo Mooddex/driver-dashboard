@@ -2,25 +2,26 @@
 
 import { TAddDriverSchema, TEditDriverSchema } from "@/lib/validators";
 
+const DRIVER_API = process.env.URL_PLACEHOLDER!; 
+
 // Get all drivers
 export async function fetchDrivers() {
-  const res = await fetch("https://api.mockae.com/fakeapi/users");
-  if (!res.ok) throw new Error("Failed to load clients");
+  const res = await fetch(DRIVER_API, { cache: "no-store" });
+  if (!res.ok) throw new Error("Failed to load drivers");
+  console.log("drivers fetched");
   return res.json();
 }
 
-// Get client by ID
+// Get driver by ID
 export async function fetchDriverById(id: string) {
-  const res = await fetch(`https://api.mockae.com/fakeapi/users/${id}`);
+  const res = await fetch(`${DRIVER_API}/${id}`, { cache: "no-store" });
   if (!res.ok) throw new Error("Failed to load driver");
   return res.json();
 }
 
-// Add client
-export async function addDriverAction(
-  newDriver: TAddDriverSchema
-) {
-  const res = await fetch("https://api.mockae.com/fakeapi/users", {
+// Add driver
+export async function addDriverAction(newDriver: TAddDriverSchema) {
+  const res = await fetch(DRIVER_API, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(newDriver),
@@ -34,13 +35,10 @@ export async function addDriverAction(
   return { success: true, data };
 }
 
-// Edit client
-export async function updateDriverAction(
-  id: string,
-  updatedDriver: TEditDriverSchema
-) {
+// Update driver
+export async function updateDriverAction(id: string, updatedDriver: TEditDriverSchema) {
   try {
-    const res = await fetch(`https://api.mockae.com/fakeapi/users/${id}`, {
+    const res = await fetch(`${DRIVER_API}/${id}`, {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(updatedDriver),
@@ -53,16 +51,14 @@ export async function updateDriverAction(
     const data = await res.json();
     return { success: true, data };
   } catch (error) {
-    console.error("Update client error:", error);
+    console.error("Update driver error:", error);
     return { success: false, message: "Network error occurred", error };
   }
 }
 
-// Delete client
+// Delete driver
 export async function deleteDriverAction(id: string) {
-  const res = await fetch(`https://api.mockae.com/fakeapi/users/${id}`, {
-    method: "DELETE",
-  });
+  const res = await fetch(`${DRIVER_API}/${id}`, { method: "DELETE" });
 
   if (!res.ok) {
     return { success: false, message: "Failed to delete driver" };

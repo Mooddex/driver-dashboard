@@ -1,24 +1,26 @@
 "use server";
 
-import {  TAddRouteSchema, TEditRouteSchema } from "@/lib/validators";
+import { TAddRouteSchema, TEditRouteSchema } from "@/lib/validators";
 
-//  Get all routes
+const ROUTE_PLACEHOLDER = process.env.URL_PLACEHOLDER!;
+
+// Get all routes
 export async function fetchRoutes() {
-  const res = await fetch("https://api.mockae.com/fakeapi/products");
+  const res = await fetch(ROUTE_PLACEHOLDER, { cache: "no-store" });
   if (!res.ok) throw new Error("Failed to load routes");
   return res.json();
 }
 
-//  Get product by ID
+// Get route by ID
 export async function fetchRouteById(id: string) {
-  const res = await fetch(`https://api.mockae.com/fakeapi/products/${id}`);
-  if (!res.ok) throw new Error("Failed to load routes");
+  const res = await fetch(`${ROUTE_PLACEHOLDER}/${id}`, { cache: "no-store" });
+  if (!res.ok) throw new Error("Failed to load route");
   return res.json();
 }
 
-// Add product
+// Add route
 export async function addRouteAction(newRoute: TAddRouteSchema) {
-  const res = await fetch("https://api.mockae.com/fakeapi/products", {
+  const res = await fetch(ROUTE_PLACEHOLDER, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(newRoute),
@@ -32,14 +34,14 @@ export async function addRouteAction(newRoute: TAddRouteSchema) {
   return { success: true, data };
 }
 
-// Update product
+// Update route
 export async function updateRouteAction(
   id: string,
   updatedRoute: TEditRouteSchema
 ) {
   try {
-    const res = await fetch(`https://api.mockae.com/fakeapi/products/${id}`, {
-      method: "PUT",
+    const res = await fetch(`${ROUTE_PLACEHOLDER}/${id}`, {
+      method: "PATCH",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(updatedRoute),
     });
@@ -56,9 +58,9 @@ export async function updateRouteAction(
   }
 }
 
-//  Delete product
+// Delete route
 export async function handleDeleteRoute(id: string) {
-  const res = await fetch(`https://api.mockae.com/fakeapi/products/${id}`, {
+  const res = await fetch(`${ROUTE_PLACEHOLDER}/${id}`, {
     method: "DELETE",
   });
 

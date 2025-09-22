@@ -1,7 +1,7 @@
 "use client";
 
 import { ColumnDef } from "@tanstack/react-table";
-import { MoreHorizontal, Pencil, Trash } from "lucide-react";
+import { ArrowUpDown, MoreHorizontal, Pencil, Trash } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -12,24 +12,28 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import Link from "next/link";
-import { route } from "@/types/interfaces";
+import { Route } from "@/types/interfaces";
 import { handleDeleteRoute } from "@/app/actions/rout";
 import { toast } from "react-toastify";
 
-export const columns: ColumnDef<route>[] = [
+export const columns: ColumnDef<Route>[] = [
   { accessorKey: "id", header: "ID" },
-  { accessorKey: "name", header: "Name" },
-  { accessorKey: "category", header: "Category" },
-  {
-    accessorKey: "price",
-    header: "Price",
-    cell: ({ getValue }) => {
-      const price = getValue<number>();
-      return `$${price.toFixed(2)}`;
-    },
-  },
-  { accessorKey: "stock", header: "Stock" },
-  { accessorKey: "rating.rate", header: "Rating" },
+  
+  { accessorKey: "address",header:"Route Name"
+   },
+  { accessorKey: "state", header: "Route Assignment",
+    cell:({row})=>{
+      const rout = row.original;
+return (
+  <span className={rout.state === "IL" ? "text-green-600" : "text-blue-600"}>
+    {rout.state === "IL" ? "available" : rout.username}
+  </span>
+);
+    }
+
+
+   },
+
   {
     id: "actions",
     cell: ({ row }) => {
@@ -41,7 +45,7 @@ export const columns: ColumnDef<route>[] = [
             <div>
               <p>
                 Are you sure you want to delete{" "}
-                <span className="font-semibold">`{route.name}`</span>?
+                <span className="font-semibold">`{route.address}`</span>?
               </p>
               <div className="flex gap-2 mt-2">
                 <button
@@ -90,7 +94,7 @@ export const columns: ColumnDef<route>[] = [
 
           <DropdownMenuContent align="end">
             <DropdownMenuLabel>Actions</DropdownMenuLabel>
-            <Link href={`product/edit/${route.id}`}>
+            <Link href={`route/edit/${route.id}`}>
               <DropdownMenuItem className="flex items-center gap-2">
                 <Pencil className="h-4 w-4" /> Edit
               </DropdownMenuItem>

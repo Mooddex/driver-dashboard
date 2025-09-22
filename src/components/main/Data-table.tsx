@@ -7,6 +7,8 @@ import {
   ColumnDef,
     ColumnFiltersState,
   getFilteredRowModel,
+  SortingState,
+  getSortedRowModel,
 
 } from "@tanstack/react-table";
 import { Input } from "@/components/ui/input"
@@ -28,6 +30,8 @@ export function DataTable<TData, TValue>({
   placeHolder,
   ValueOfSelectedField,
 }: DataTableProps<TData, TValue>) {
+    const [sorting, setSorting] = React.useState<SortingState>([])
+
   const [columnFilters, setColumnFilters] = React.useState<ColumnFiltersState>(
     []
   )
@@ -36,10 +40,13 @@ export function DataTable<TData, TValue>({
     columns,
       onColumnFiltersChange: setColumnFilters,
     getFilteredRowModel: getFilteredRowModel(),
-    getCoreRowModel: getCoreRowModel(),
+    getCoreRowModel: getCoreRowModel(), 
+       onSortingChange: setSorting,
+    getSortedRowModel: getSortedRowModel(),
     state :{
        columnFilters,
-    }
+       sorting
+    },
   });
 
 

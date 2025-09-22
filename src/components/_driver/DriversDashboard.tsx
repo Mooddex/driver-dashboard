@@ -10,11 +10,11 @@ import { Users } from "lucide-react";
 import ResponsiveCard from "../_cards/ResponsiveDTCard";
 import ViewReportesButton from "../_buttons/ViewReportesButton";
 import PaginationSetup from "../main/PaginationSetUp";
-import { driver } from "@/types/interfaces";
+import { Driver } from "@/types/interfaces";
 import ActionButton from "../_buttons/ActionButton";
 
 export default function ClientsDashboard() {
-  const [data, setData] = useState<driver[]>([]);
+  const [data, setData] = useState<Driver[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -80,8 +80,8 @@ export default function ClientsDashboard() {
                 <DataTable
                   columns={columns}
                   data={data}
-                  placeHolder={"Search driver List By Email ...."}
-                  ValueOfSelectedField={"email"}
+                   placeHolder={"Search drivers List By name ...."}
+                ValueOfSelectedField={"username"}
                 />
               )}
             </CardContent>
@@ -98,8 +98,8 @@ export default function ClientsDashboard() {
               <DataTable
                 data={data}
                 columns={columns}
-                placeHolder={"Search driver List By Email ...."}
-                ValueOfSelectedField={"email"}
+                placeHolder={"Search drivers List By name ...."}
+                ValueOfSelectedField={"username"}
               />
             )}
           </ResponsiveCard>

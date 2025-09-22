@@ -9,7 +9,7 @@ export default async function EditDriverPage({ params }: editDriverProps) {
   const { id } = await params;
   const driver = await fetchDriverById(id);
 
-  if (!Driver) {
+  if (!driver) {
     return <div>No Drivers Found</div>;
   }
 

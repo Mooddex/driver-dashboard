@@ -1,7 +1,7 @@
 "use client";
 
 import { ColumnDef } from "@tanstack/react-table";
-import { MoreHorizontal } from "lucide-react";
+import { ArrowUpDown, MoreHorizontal } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -12,16 +12,42 @@ import {
   DropdownMenuLabel,
 } from "@/components/ui/dropdown-menu";
 import Link from "next/link";
-import { driver } from "@/types/interfaces";
-import { deleteDriverAction } from "@/app/actions/driver";
 import { toast } from "react-toastify";
+import { deleteDriverAction } from "@/app/actions/driver";
+import { Driver } from "@/types/interfaces";
 
-export const columns: ColumnDef<driver>[] = [
-  { accessorKey: "id", header: "ID" },
-  { accessorKey: "username", header: "Driver Username" },
-  { accessorKey: "email", header: "Email" },
-  { accessorKey: "phone", header: "Phone Number" },
-  { accessorKey: "country", header: "Country" },
+
+
+export const columns: ColumnDef<Driver>[] = [
+  { accessorKey: "id",  
+    header: ({ column }) => {
+      return (
+        <Button
+          variant="ghost"
+          onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
+        >
+          ID
+          <ArrowUpDown className="ml-2 h-4 w-4" />
+        </Button>
+      )
+    }, },
+  { accessorKey: "username", 
+      header: ({ column }) => {
+      return (
+        <Button
+          variant="ghost"
+          onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
+        >
+          Driver
+          <ArrowUpDown className="ml-2 h-4 w-4" />
+        </Button>
+      )
+    },
+   },
+  {
+    accessorKey: "phone",
+    header: "Phone",
+  },
   { accessorKey: "city", header: "City" },
   {
     id: "actions",
@@ -32,14 +58,14 @@ export const columns: ColumnDef<driver>[] = [
         toast.info(
           ({ closeToast }) => (
             <div>
-              <p>Are you sure you want to delete?</p>
+              <p>Are you sure you want to delete {driver.username} ?</p>
               <div className="flex gap-2 mt-2">
                 <button
                   onClick={async () => {
                     const res = await deleteDriverAction(id);
 
                     if (res.success) {
-                      toast.success("driver deleted successfully ", {
+                      toast.success("Driver deleted successfully", {
                         autoClose: 3000,
                       });
                     } else {
