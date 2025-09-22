@@ -45,15 +45,14 @@ export default function AddDriverForm() {
       </div>
 
       <div>
-        <label className="block text-sm">Email</label>
+        <label className="block text-sm">Username</label>
         <input
-         {...register("email")}
-          type="email"
-          placeholder="Email"
+         {...register("username")}
+          placeholder="Username"
           className="border p-2 w-full rounded"
         />
-         {errors.email && (
-          <p className="text-red-500 text-sm">{errors.email.message}</p>
+         {errors.username && (
+          <p className="text-red-500 text-sm">{errors.username.message}</p>
         )}
       </div>
 
@@ -70,15 +69,15 @@ export default function AddDriverForm() {
       </div>
 
       <div>
-        <label className="block text-sm">Country</label>
+        <label className="block text-sm">State</label>
         <input
-         {...register("country")}
+         {...register("state")}
           name="country"
           placeholder="Country"
           className="border p-2 w-full rounded"
         />
-        {errors.country && (
-          <p className="text-red-500 text-sm">{errors.country.message}</p>
+        {errors.state && (
+          <p className="text-red-500 text-sm">{errors.state.message}</p>
         )}
       </div>
 

@@ -46,7 +46,7 @@ export default function AddRouteForm({ route }: AddProductFormProps) {
       className="space-y-4 p-4 border rounded"
     >
       <div>
-        <label className="block text-sm">Adress</label>
+        <label className="block text-sm">Route</label>
         <input {...register("address")} className="border p-2 w-full rounded" />
         {errors.address && (
           <p className="text-red-500 text-sm">{errors.address.message}</p>
@@ -56,6 +56,7 @@ export default function AddRouteForm({ route }: AddProductFormProps) {
       <div>
         <label className="block text-sm">Category</label>
         <input
+        
           {...register("username")}
           className="border p-2 w-full rounded"
         />

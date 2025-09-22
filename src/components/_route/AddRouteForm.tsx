@@ -28,46 +28,26 @@ export default function AddProductForm() {
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-4 p-4 border rounded">
       <div>
-        <label className="block text-sm">Name</label>
+        <label className="block text-sm">Adress</label>
         <input
-          {...register("name")}
-          placeholder="Product Name"
+          {...register("address")}
+          placeholder="Adress"
           className="border p-2 w-full rounded"
         />
-        {errors.name && <p className="text-red-500 text-sm">{errors.name.message}</p>}
+        {errors.address && <p className="text-red-500 text-sm">{errors.address.message}</p>}
       </div>
 
       <div>
         <label className="block text-sm">Category</label>
         <input
-          {...register("category")}
+          {...register("username")}
           placeholder="Category"
           className="border p-2 w-full rounded"
         />
-        {errors.category && <p className="text-red-500 text-sm">{errors.category.message}</p>}
+        {errors.username && <p className="text-red-500 text-sm">{errors.username.message}</p>}
       </div>
 
-      <div>
-        <label className="block text-sm">Price</label>
-        <input
-          {...register("price", { valueAsNumber: true })}
-          type="number"
-          placeholder="Price"
-          className="border p-2 w-full rounded"
-        />
-        {errors.price && <p className="text-red-500 text-sm">{errors.price.message}</p>}
-      </div>
-
-      <div>
-        <label className="block text-sm">Stock</label>
-        <input
-          {...register("stock", { valueAsNumber: true })}
-          type="number"
-          placeholder="Stock"
-          className="border p-2 w-full rounded"
-        />
-        {errors.stock && <p className="text-red-500 text-sm">{errors.stock.message}</p>}
-      </div>
+   
 
       <button
         type="submit"

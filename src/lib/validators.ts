@@ -22,7 +22,7 @@ export type TEditDriverSchema = z.infer<typeof EditDriverSchema>;
 
 //route
 const RouteBaseSchema = z.object({
-  address: z.string().min(1, "Address is required"),
+  address: z.string().min(5, "Address is required"),
   username: z.string().min(1, "username is required"),
   
 });
