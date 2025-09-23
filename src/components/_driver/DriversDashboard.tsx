@@ -13,7 +13,7 @@ import PaginationSetup from "../main/PaginationSetUp";
 import { Driver } from "@/types/interfaces";
 import ActionButton from "../_buttons/ActionButton";
 
-export default function ClientsDashboard() {
+export default function DriverDashboard() {
   const [data, setData] = useState<Driver[]>([]);
   const [loading, setLoading] = useState(true);
 
