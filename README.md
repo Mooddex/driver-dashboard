@@ -7,7 +7,7 @@ This project was developed as part of an internship task and demonstrates **CRUD
 
 ## 🌍 Live Demo
 
-👉 [Driver Dashboard on Vercel](https://your-vercel-link.vercel.app) *(replace with your deployed link)*
+👉 [Driver Dashboard on Vercel](https://driver-dashboard-kappa.vercel.app/) 
 
 ---
 
@@ -37,6 +37,8 @@ This project was developed as part of an internship task and demonstrates **CRUD
 
   * Sidebar, navbar, dark mode toggle
   * Fully responsive across devices
+  * search & sorting for Drivers and Routes
+
 
 * ⚡ **Modern Tech**
 
@@ -144,7 +146,6 @@ https://your-vercel-link.vercel.app
 
 ## 📌 Future Improvements
 
-* Add search & sorting for Drivers and Routes
 * Connect to a real backend (MongoDB / REST API) for persistent data
 * Expand reporting with more KPIs
 
