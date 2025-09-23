@@ -103,6 +103,8 @@ Create a `.env.local` file in the root directory:
 NEXTAUTH_SECRET=your_secret_key
 GOOGLE_CLIENT_ID=your_google_client_id
 GOOGLE_CLIENT_SECRET=your_google_client_secret
+URL_PLACEHOLDER=https://api.mockae.com/fakeapi/users
+
 ```
 
 ### 4. Run the development server
