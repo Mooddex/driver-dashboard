@@ -13,7 +13,7 @@ import ViewReporetsButton from "../_buttons/ViewReportesButton";
 import PaginationSetup from "../main/PaginationSetUp";
 import { Route } from "@/types/interfaces";
 
-export default function routesTable() {
+export default function RoutesTable() {
   const [data, setData] = useState<Route[]>([]);
   const [loading, setLoading] = useState(true);
 
